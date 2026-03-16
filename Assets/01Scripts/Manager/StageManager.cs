@@ -2,11 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 public class StageManager : MonoBehaviour
 {
     [SerializeField] private GameObject BoxObj;
+    [SerializeField] private String nextSceneName;
     
     UIManager uiManager;
     
@@ -57,6 +58,18 @@ public class StageManager : MonoBehaviour
         {
             BoxObj.SetActive(true);
             Debug.Log("StageManager - ClearStage함수 실행 완료 박스 소환 완료");
+        }
+    }
+
+    public void GoToNextStage()
+    {
+        if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
+
+        {
+            Debug.Log("StageManager - 다음 스테이지의 이름이 설정되지 않음");
         }
     }
 }

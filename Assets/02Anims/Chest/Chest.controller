@@ -59,7 +59,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: Rare Chest
+    m_ConditionEvent: Rare
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 4894712759520646656}
@@ -136,7 +136,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: Common Chest
+    m_ConditionEvent: Common
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 3532027207583857689}
@@ -161,13 +161,13 @@ AnimatorController:
   m_Name: Chest
   serializedVersion: 5
   m_AnimatorParameters:
-  - m_Name: Common Chest
+  - m_Name: Common
     m_Type: 9
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: Rare Chest
+  - m_Name: Rare
     m_Type: 9
     m_DefaultFloat: 0
     m_DefaultInt: 0

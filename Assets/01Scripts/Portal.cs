@@ -34,6 +34,11 @@ public class Portal : MonoBehaviour, INPCInteractable
         if (isPortalOpen)
         {
             Debug.Log("포탈입장");
+            StageManager stageManager = FindObjectOfType<StageManager>();
+            if (stageManager != null)
+            {
+                stageManager.GoToNextStage();
+            }
         }
     }
 }

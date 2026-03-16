@@ -49,7 +49,7 @@ public class PlayerAttack : MonoBehaviour
         playerControllerManager.ChangeState(PlayerState.Attack);
         
         Debug.Log("Attacking");
-        //anims.SetTrigger("IsAttack"); // 애니메이션 실행
+        anims.SetTrigger(AnimHash.Attack); // 애니메이션 실행
 
         // [타격 판정]
         // (필요하다면 여기에 yield return new WaitForSeconds(0.1f); 등을 넣어 타격 타이밍 조절 가능)

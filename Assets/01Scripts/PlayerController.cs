@@ -106,6 +106,7 @@ public class PlayerController : MonoBehaviour
 
             // 4. 진짜 이동
             transform.position += moveDelta * (Player.Instance.MoveSpeed * Time.deltaTime);
+            anims.SetBool(AnimHash.Run, true);
         }
     }
 
@@ -120,12 +121,12 @@ public class PlayerController : MonoBehaviour
             jumpCount = 0;
             if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.LeftArrow))
             {
-                //anims.SetBool("isRun", true);
+                anims.SetBool(AnimHash.Run, true);
             }
             else
             {
-                //anims.Play("PlayerIdle");
-                //anims.SetBool("isFall", false);
+                anims.SetBool(AnimHash.Run, false);
+                anims.SetBool(AnimHash.Fall, false);
             }
             
         }
@@ -133,11 +134,11 @@ public class PlayerController : MonoBehaviour
     }
     private void Jump()
     {
-        if (Input.GetKeyDown(KeyCode.X) && playerControllerManager.isJump == true)
+        if (Input.GetKeyDown(KeyCode.X) && playerControllerManager.isJump)
         {
             if (jumpCount < 2)
             {
-                //anims.SetTrigger("isJump");
+                anims.SetBool(AnimHash.Jump, true);
                 IsGrounded = false;
                 rig.velocity = Vector2.zero;
                 jumpVelocity = new Vector2(0, jumpSpeed);
@@ -146,7 +147,8 @@ public class PlayerController : MonoBehaviour
             }
             if (jumpVelocity.y < 9)
             {
-                //anims.SetBool("isFall", true);
+                anims.SetBool(AnimHash.Jump, false);
+                anims.SetBool(AnimHash.Fall, true);
             }
         }
     }

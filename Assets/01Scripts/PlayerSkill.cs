@@ -12,6 +12,7 @@ public class PlayerSkill : MonoBehaviour
     public static event Skill OnSkill;
 
     private Vector3 moveDelta;
+    private Animator anims;
     private Rigidbody2D rig;
     private BoxCollider2D boxCol;
     private GameObject obj;
@@ -35,6 +36,7 @@ public class PlayerSkill : MonoBehaviour
     private void Awake()
     {
         TryGetComponent<Rigidbody2D>(out rig);
+        TryGetComponent<Animator>(out anims);
         player = GetComponent<Player>();
         playerControllerManager = GetComponent<PlayerControllerManager>();
         uiManager = FindObjectOfType<UIManager>();
@@ -68,13 +70,12 @@ public class PlayerSkill : MonoBehaviour
         isSkill1Cool = true;
         float realCoolTime = skill1CoolTime * (1f - player.CooldownReduction);
         StartCoroutine(CooldownTimer(1, realCoolTime));
-        
-        // ... (UI, State 변경) ...
 
         Debug.Log("Use Skill 1");
 
         // [수정] 0.1초 정도 딜레이를 줘서 애니메이션 타이밍 맞추기?
         // yield return new WaitForSeconds(0.1f); 
+        anims.SetTrigger(AnimHash.Skill1);
 
         Vector2 BoxSize = new Vector2(4f, 2f);
         
@@ -125,6 +126,7 @@ public class PlayerSkill : MonoBehaviour
         playerControllerManager.ChangeState(PlayerState.Skill);
 
         Debug.Log("Use Skill 2");
+        anims.SetTrigger(AnimHash.Skill2Start);
 
         // 3. 공격 판정
         Vector2 BoxSize = new Vector2(10f, 3f);
