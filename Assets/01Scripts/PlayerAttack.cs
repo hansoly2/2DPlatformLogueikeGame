@@ -22,7 +22,11 @@ public class PlayerAttack : MonoBehaviour
     
     private void Awake()
     {
-        TryGetComponent<Animator>(out anims);
+        anims = GetComponentInChildren<Animator>(); 
+        if (anims == null)
+        {
+            Debug.LogError("묘화야, 자식 오브젝트에 애니메이터가 없는 것 같아! 확인해줘! ㅠㅠ");
+        }
         
         playerControllerManager = GetComponent<PlayerControllerManager>();
         player = GetComponent<Player>();

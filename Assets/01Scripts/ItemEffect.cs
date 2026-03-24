@@ -120,6 +120,6 @@ public class ItemEffect : MonoBehaviour
         if (!GetComponent<EffectTorn>()) gameObject.AddComponent<EffectTorn>();
         if (!GetComponent<EffectGod>()) gameObject.AddComponent<EffectGod>();
         
-        Debug.Log("🐺 미오: 모든 특성 스크립트를 자동으로 장착 완료했어!");
+        Debug.Log("모든 특성 스크립트 자동 장착 완료");
     }
 }

@@ -307,16 +307,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db453c7f48a6d2c4887afed08b61c358, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyState: 0
   enemyHP: 50
   enemyDamage: 10
   speed: 2
-  attackRangeDist: 1.5
-  attackCooldown: 2
+  attackRangeDist: 2
+  attackCooldown: 3
   isAttackCool: 0
   type: 0
   bulletType: 0
-  Pos: {fileID: 0}
-  BoxSize: {x: 1.5, y: 1.85}
+  Pos: {fileID: 4954622226069674142}
+  BoxSize: {x: 2, y: 1.85}
   isPoisoned: 0
   isFreezed: 0
   isBleeding: 0

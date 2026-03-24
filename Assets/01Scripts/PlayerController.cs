@@ -29,7 +29,11 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        TryGetComponent<Animator>(out anims);
+        anims = GetComponentInChildren<Animator>(); 
+        if (anims == null)
+        {
+            Debug.LogError("묘화야, 자식 오브젝트에 애니메이터가 없는 것 같아! 확인해줘! ㅠㅠ");
+        }
         SR = GetComponentInChildren<SpriteRenderer>();
         TryGetComponent<Rigidbody2D>(out rig);
         playerControllerManager = GetComponent<PlayerControllerManager>();
@@ -57,6 +61,7 @@ public class PlayerController : MonoBehaviour
     {
         moveDelta = Vector3.zero;
         float inputX = Input.GetAxisRaw("Horizontal");
+        anims.SetBool(AnimHash.Run, false);
 
         // 현재 크기의 절댓값 (예: 3.5) 가져오기
         float absScaleX = Mathf.Abs(transform.localScale.x);
@@ -72,6 +77,7 @@ public class PlayerController : MonoBehaviour
             // (이미지가 원래 왼쪽 보는 그림이면 양수, 오른쪽 보는 그림이면 음수)
             // 보통 오른쪽 보는 게 기본이니까 -absScaleX
             transform.localScale = new Vector3(-absScaleX, scaleY, scaleZ);
+            anims.SetBool(AnimHash.Run, true);
         }
         else if (inputX > 0) // 오른쪽
         {
@@ -80,6 +86,7 @@ public class PlayerController : MonoBehaviour
             
             // 오른쪽 보니까 +3.5
             transform.localScale = new Vector3(absScaleX, scaleY, scaleZ);
+            anims.SetBool(AnimHash.Run, true);
         }
     }
 
@@ -106,7 +113,6 @@ public class PlayerController : MonoBehaviour
 
             // 4. 진짜 이동
             transform.position += moveDelta * (Player.Instance.MoveSpeed * Time.deltaTime);
-            anims.SetBool(AnimHash.Run, true);
         }
     }
 

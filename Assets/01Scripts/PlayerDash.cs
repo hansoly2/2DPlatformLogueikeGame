@@ -8,6 +8,7 @@ public class PlayerDash : MonoBehaviour
     private Rigidbody2D rig;
     private PlayerControllerManager playerControllerManager;
     private Player player;
+    private Animator anims;
 
     public float dashSpeed = 12f;
     public static Vector3 dashPosition = Vector3.zero;
@@ -22,6 +23,11 @@ public class PlayerDash : MonoBehaviour
         TryGetComponent<Rigidbody2D>(out rig);
         playerControllerManager = GetComponent<PlayerControllerManager>();
         player =  GetComponent<Player>();
+        anims = GetComponentInChildren<Animator>(); 
+        if (anims == null)
+        {
+            Debug.LogError("묘화야, 자식 오브젝트에 애니메이터가 없는 것 같아! 확인해줘! ㅠㅠ");
+        }
 
         if (playerControllerManager == null)
         {
